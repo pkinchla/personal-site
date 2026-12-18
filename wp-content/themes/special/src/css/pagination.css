@@ -1,5 +1,6 @@
 .pagination {
-  padding: 0 1em;
+  padding-block: 0;
+  padding-inline: 1em;
   border-block-end: var(--border);
   margin-block-end: 3em;
   text-align: center;
@@ -11,7 +12,8 @@
 
 .pagination > * {
   display: inline-block;
-  padding: 0.5em 0.5em 0.75em;
+  padding-block: 0.5em 0.75em;
+  padding-inline: 0.5em;
 }
 
 .pagination > .current {
@@ -22,9 +24,9 @@
   display: inline-block;
   position: absolute;
   inset-inline-start: 50%;
-  bottom: 0;
-  width: 0;
-  height: 0;
+  inset-block-end: 0;
+  inline-size: 0;
+  block-size: 0;
   border: solid transparent;
   border-width: 0.625em;
   border-block-end-color: var(--secondary);

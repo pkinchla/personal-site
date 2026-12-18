@@ -1,8 +1,10 @@
 fuzzy-search {
   dialog {
     position: fixed;
+    inset-block-start: 0.5em;
     background: var(--body-background);
     color: var(--primary);
+    inline-size: 100vi;
     margin-block-start: 0;
     transition:
       transform 0.25s,
@@ -11,8 +13,6 @@ fuzzy-search {
     transform: scale(0);
     padding: 0;
     border-radius: var(--radius);
-    inset-block-start: 0.5em;
-    inline-size: 100vi;
 
     &[open] {
       transform: scale(1);
@@ -29,8 +29,9 @@ fuzzy-search {
 
     a {
       display: block;
-      width: 100%;
-      padding: 0.25em 0.5em;
+      inline-size: 100%;
+      padding-block: 0.25em;
+      padding-inline: 0.5em;
       border-radius: var(--radius);
     }
 

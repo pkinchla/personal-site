@@ -1,8 +1,8 @@
 .assistive-text {
   position: absolute;
   overflow: hidden;
-  width: 0.0625rem;
-  height: 0.0625rem;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
   clip-path: inset(50%);
   white-space: nowrap;
 }
@@ -14,12 +14,13 @@
   font-size: 1em;
   display: block;
   position: absolute;
-  top: 0.3125em;
-  background: var(--body-background);
-  width: auto;
-  height: auto;
   inset-inline-start: 0.3125em;
-  padding: 0.9375em 1.4375em 0.875em;
+  inset-block-start: 0.3125em;
+  background: var(--body-background);
+  inline-size: auto;
+  block-size: auto;
+  padding-block: 0.9375em 0.875em;
+  padding-inline: 1.4375em;
   z-index: 10;
   clip-path: initial;
   line-height: normal;
@@ -38,7 +39,7 @@
 .skip-link,
 .skip-link:focus {
   inset-inline-start: 0;
-  top: 0;
+  inset-block-start: 0;
   background: var(--body-background);
   text-align: center;
   z-index: 20;
@@ -47,10 +48,10 @@
 @media (min-width: 48em) {
   .skip-link,
   .skip-link:focus {
-    left: 50%;
-    top: 1.75em;
-    width: 100%;
-    max-width: 50em;
-    transform: translateX(-50%);
+    inset-inline: 0;
+    inset-block-start: 1.75em;
+    inline-size: 100%;
+    max-inline-size: 50em;
+    margin-inline: auto;
   }
 }

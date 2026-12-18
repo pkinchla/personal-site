@@ -18,8 +18,10 @@ fieldset.color-theme-switcher {
 
 font-settings fieldset legend,
 color-theme-switcher fieldset legend {
-  padding: 0 0.25em;
-  margin: 0 0.5em 0.5em 0.75em;
+  padding-block: 0;
+  padding-inline: 0.25em;
+  margin-block: 0 0.5em;
+  margin-inline: 0.75em 0.5em;
 }
 
 font-settings fieldset legend {
@@ -28,16 +30,17 @@ font-settings fieldset legend {
 }
 
 font-settings fieldset {
-  padding: 0.5em 1em 1em;
+  padding-block: 0.5em 1em;
+  padding-inline: 1em;
   margin-block-end: 1em;
 }
 
 color-theme-switcher input[type='radio'] {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  inline-size: 100%;
+  block-size: 100%;
 }
 
 color-theme-switcher fieldset input[type='radio'] {
@@ -47,7 +50,7 @@ color-theme-switcher fieldset input[type='radio'] {
 
 font-settings fieldset input[type='range'] {
   background: transparent;
-  max-width: 6em;
+  max-inline-size: 6em;
   margin-block-start: 0.175em;
   margin-inline: 0.5em;
   appearance: none;
@@ -59,19 +62,19 @@ font-settings fieldset input[type='range'] {
 font-settings fieldset input[type='range']::-webkit-slider-runnable-track {
   background-color: var(--secondary);
   border-radius: 0.5em;
-  height: 0.375em;
+  block-size: 0.375em;
 }
 
 font-settings fieldset input[type='range']::-moz-range-track {
   background-color: var(--secondary);
   border-radius: 0.5em;
-  height: 0.375em;
+  block-size: 0.375em;
 }
 
 font-settings fieldset input[type='range']::-webkit-slider-thumb {
   position: relative;
-  width: 1.25em;
-  height: 1.25em;
+  inline-size: 1.25em;
+  block-size: 1.25em;
   border-radius: 50%;
   appearance: none;
   border: var(--border);
@@ -81,8 +84,8 @@ font-settings fieldset input[type='range']::-webkit-slider-thumb {
 }
 
 font-settings fieldset input[type='range']::-moz-range-thumb {
-  width: 1.25em;
-  height: 1.25em;
+  inline-size: 1.25em;
+  block-size: 1.25em;
   border-radius: 50%;
   appearance: none;
   border: var(--border);
@@ -93,7 +96,7 @@ fieldset.font-settings input[type='number'] {
   display: inline-block;
   background: transparent;
   color: var(--secondary);
-  width: 4em;
+  inline-size: 4em;
   appearance: textfield;
   border: var(--border);
   border-inline-end: none;
@@ -139,8 +142,8 @@ font-settings fieldset span {
 
 .number button svg {
   fill: currentcolor;
-  width: 0.75em;
-  height: 0.75em;
+  inline-size: 0.75em;
+  block-size: 0.75em;
 }
 
 .number .decrement {
@@ -172,7 +175,8 @@ fieldset.color-theme-switcher label {
   display: flex;
   position: relative;
   margin-block-start: 0.5em;
-  padding: 0.25em 1em 0.5em;
+  padding-block: 0.25em 0.5em;
+  padding-inline: 1em;
   margin: -0.0625em;
   align-items: center;
   border: 0.125em solid transparent;

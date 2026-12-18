@@ -2,7 +2,8 @@ footer {
   margin-block: 1em 2em;
 
   section {
-    padding: 1em 1.5em;
+    padding-block: 1em;
+    padding-inline: 1.5em;
     border-radius: var(--radius);
 
     h2 {
@@ -49,8 +50,8 @@ footer {
       }
 
       svg {
-        width: 3em;
-        height: 3em;
+        inline-size: 3em;
+        block-size: 3em;
       }
     }
   }

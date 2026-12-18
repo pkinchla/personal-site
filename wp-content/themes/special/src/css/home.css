@@ -23,7 +23,8 @@
       inline-size: 40%;
       margin-block: -50% 39%;
       margin-inline-start: 1em;
-      padding: 0.5em 1em;
+      padding-block: 0.5em;
+      padding-inline: 1em;
       border-radius: var(--radius);
       z-index: 1;
       text-align: center;

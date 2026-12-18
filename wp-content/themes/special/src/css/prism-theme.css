@@ -19,7 +19,7 @@ pre[class*='language-'] {
   color: light-dark(#545454, #f8f8f2);
   hyphens: none;
   tab-size: 4;
-  text-align: left;
+  text-align: start;
   white-space: pre;
   word-break: normal;
   word-spacing: normal;

@@ -1,5 +1,5 @@
 form.search {
-  width: max-content;
+  inline-size: max-content;
   gap: 1em;
 }
 
@@ -14,7 +14,8 @@ form {
 
 input[type='text'],
 input[type='submit'] {
-  padding: 0.5rem 0.75rem;
+  padding-block: 0.5rem;
+  padding-inline: 0.75rem;
   border-radius: var(--radius);
   border: 0.125rem solid var(--primary);
   outline-color: var(--secondary);
@@ -26,8 +27,8 @@ input[type='radio'] {
   color: var(--secondary);
   border-radius: var(--radius);
   accent-color: var(--secondary);
-  width: 1.15em;
-  height: 1.15em;
+  inline-size: 1.15em;
+  block-size: 1.15em;
   vertical-align: sub;
 }
 

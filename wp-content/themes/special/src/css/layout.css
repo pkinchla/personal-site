@@ -1,5 +1,5 @@
 #page {
-  max-width: 100em;
+  max-inline-size: 100em;
   margin-inline: auto;
   padding-inline: 0.5em;
 }

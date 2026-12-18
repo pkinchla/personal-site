@@ -21,12 +21,13 @@
 
 .resume a {
   display: block;
-  max-width: max-content;
+  max-inline-size: max-content;
 }
 
 .resume dd > span {
   display: block;
-  margin: 0 0 0.15em;
+  margin-block: 0 0.15em;
+  margin-inline: 0;
 }
 
 .resume div > span {
@@ -40,14 +41,15 @@
 
 .resume dt {
   font-size: 1.5em;
-  margin: 1.5em 0 0.5em;
+  margin-block: 1.5em 0.5em;
+  margin-inline: 0;
   border-block-end: 0.0625rem solid var(--primary);
 }
 
 .resume dd > div {
   font-size: 1.225em;
   display: flex;
-  max-width: inherit;
+  max-inline-size: inherit;
   align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -97,7 +99,7 @@
   }
 
   .resume p {
-    max-width: 70%;
+    max-inline-size: 70%;
     margin: 0;
   }
 }

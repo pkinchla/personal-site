@@ -3,7 +3,7 @@
   align-items: center;
   background: none;
   color: var(--primary);
-  width: max-content;
+  inline-size: max-content;
   border-radius: var(--radius);
   text-decoration: none;
   gap: 0.5em;
@@ -23,7 +23,8 @@
     /* keep link/visited colors from the base layer */
     color: revert-layer;
     align-items: center;
-    padding: 0.5em 1em;
+    padding-block: 0.5em;
+    padding-inline: 1em;
     gap: 0.25em;
 
     &:hover {

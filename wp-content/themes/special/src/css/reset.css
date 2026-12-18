@@ -33,7 +33,7 @@ html {
   text-size-adjust: none;
   scrollbar-color: var(--secondary) var(--body-background);
   scrollbar-gutter: stable;
-  scroll-padding-top: 7em;
+  scroll-padding-block-start: 7em;
 }
 
 ::selection {
@@ -42,7 +42,7 @@ html {
 
 /* Set core body defaults */
 body {
-  min-height: 100vh;
+  min-block-size: 100vh;
   line-height: 1.425;
   text-rendering: optimizespeed;
   -webkit-font-smoothing: antialiased;
@@ -68,13 +68,13 @@ img,
 picture,
 video {
   display: block;
-  max-width: 100%;
-  height: auto;
+  max-inline-size: 100%;
+  block-size: auto;
 }
 
 svg {
   display: inline-block;
-  max-width: 100%;
+  max-inline-size: 100%;
   fill: currentcolor;
 }
 

@@ -38,7 +38,7 @@ add_filter( 'the_content', 'auto_id_headings' );
  * show variable on frontend
  */
 function dump($var){
-	echo '<pre style="color: white; background: black; padding: 1rem; max-width: 100vh; overflow-y: scroll;">';
+	echo '<pre style="color: white; background: black; padding: 1rem; max-inline-size: 100vh; overflow-y: scroll;">';
 		var_dump($var);
 	echo '</pre>';
 }
