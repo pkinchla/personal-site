@@ -17,9 +17,10 @@ export default class ColorPalettePicker extends HTMLElement {
         .join('')}</span>`;
 
     this.innerHTML = `
-      <fieldset class="color-palette-picker sans-medium-italic surface">
+      <fieldset class="color-palette-picker sans-medium-italic surface shadow-focus">
         <legend>Color Palette</legend>
         <div class="palette-options">
+          <div class="palette-grid">
           ${palettes
             .map(
               (p) => `
@@ -30,6 +31,7 @@ export default class ColorPalettePicker extends HTMLElement {
           </label>`
             )
             .join('')}
+          </div>
         </div>
       </fieldset>
     `;

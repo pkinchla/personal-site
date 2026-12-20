@@ -13,70 +13,109 @@ color-palette-picker fieldset legend {
   margin-inline-start: -0.125em;
 }
 
+/*
+ * The scroller. Block layout (the grid lives in .palette-grid) so the
+ * ::before/::after edge indicators sit at the top and bottom of the
+ * scrollport instead of becoming grid items.
+ */
 .palette-options {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr));
-  gap: 0.5em;
+  --edge-size: 1em;
+
   max-block-size: 10em;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-color: var(--secondary) transparent;
+  scroll-padding-block: var(--edge-size);
+  container-type: scroll-state;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr));
+  gap: 0.5em;
   padding: 0.25em;
-
-  /*
-   * Fade the edges that have more content past them. The base values fade
-   * only the bottom edge; where scroll-driven animations are supported, the
-   * fades follow the scroll position so the top fades in once you scroll and
-   * the bottom clears when you reach the end.
-   */
-  --fade-top: 0%;
-  --fade-bottom: 30%;
-
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    black var(--fade-top),
-    black calc(100% - var(--fade-bottom)),
-    transparent
-  );
 }
 
-@property --fade-top {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 0%;
+/*
+ * Edge indicators: a solid rule plus a soft shadow at whichever edge has
+ * more content past it, as if the swatches slide under the edge. Hidden
+ * when there is nothing to scroll in that direction.
+ */
+.palette-options::before,
+.palette-options::after {
+  content: '';
+  display: block;
+  position: sticky;
+  z-index: 1;
+  block-size: var(--edge-size);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
 }
 
-@property --fade-bottom {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 0%;
+.palette-options::before {
+  inset-block-start: 0;
+  background:
+    linear-gradient(var(--secondary), var(--secondary)) top / 100% 0.125em
+      no-repeat,
+    radial-gradient(
+      farthest-side at 50% 0,
+      color-mix(in oklch, var(--secondary) 65%, transparent),
+      transparent
+    );
+  margin-block-end: calc(var(--edge-size) * -1);
 }
 
-@keyframes palette-scroll-fade {
-  0% {
-    --fade-top: 0%;
-    --fade-bottom: 30%;
-  }
+.palette-options::after {
+  inset-block-end: 0;
+  background:
+    linear-gradient(var(--secondary), var(--secondary)) bottom / 100% 0.125em
+      no-repeat,
+    radial-gradient(
+      farthest-side at 50% 100%,
+      color-mix(in oklch, var(--secondary) 65%, transparent),
+      transparent
+    );
+  margin-block-start: calc(var(--edge-size) * -1);
+}
 
-  15% {
-    --fade-top: 30%;
-  }
-
-  85% {
-    --fade-bottom: 30%;
-  }
-
-  100% {
-    --fade-top: 30%;
-    --fade-bottom: 0%;
+@container scroll-state(scrollable: block-start) {
+  .palette-options::before {
+    opacity: 1;
   }
 }
 
-@supports (animation-timeline: scroll()) {
-  .palette-options {
-    animation: palette-scroll-fade linear both;
-    animation-timeline: scroll(self);
+@container scroll-state(scrollable: block-end) {
+  .palette-options::after {
+    opacity: 1;
+  }
+}
+
+/*
+ * Without scroll-state queries, fade the indicators in over the first and
+ * last bit of scrolling instead. When nothing overflows the timeline is
+ * inactive, so neither shows.
+ */
+@supports not (container-type: scroll-state) {
+  .palette-options::before,
+  .palette-options::after {
+    animation: palette-edge-show linear both;
+    animation-timeline: scroll();
+  }
+
+  .palette-options::before {
+    animation-range: 0 1.5em;
+  }
+
+  .palette-options::after {
+    animation-direction: reverse;
+    animation-range: calc(100% - 1.5em) 100%;
+  }
+}
+
+@keyframes palette-edge-show {
+  to {
+    opacity: 1;
   }
 }
 
