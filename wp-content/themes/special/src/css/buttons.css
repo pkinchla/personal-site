@@ -41,3 +41,11 @@
     }
   }
 }
+
+button {
+  transition: translate 0.3s ease-in-out;
+}
+
+button:active {
+  translate: 0 0.125rem;
+}

@@ -17,5 +17,6 @@ a:visited {
 
 a:active {
   color: var(--active);
-  translate: 0 0.0625rem;
+  translate: 0 0.125rem;
+  transition: translate 0.3s ease-in-out;
 }
